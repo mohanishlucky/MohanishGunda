@@ -20,9 +20,11 @@ export const Navbar: React.FC<NavbarProps> = ({
       <div className="mx-auto flex max-w-[760px] items-center justify-between gap-4 border-x border-dashed border-black/15 dark:border-white/15 px-5 py-3 sm:px-7">
         <a
           href="#top"
-          className="font-serif text-2xl tracking-tight text-neutral-900 dark:text-white whitespace-nowrap shrink-0 transition-opacity hover:opacity-80"
+          aria-label={`${PORTFOLIO_DATA.profile.fullName} — Home`}
+          title={PORTFOLIO_DATA.profile.fullName}
+          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-black/15 dark:border-white/20 bg-neutral-950 dark:bg-[#141414] font-serif text-base font-semibold tracking-tight text-white shadow-sm transition-transform duration-150 hover:scale-105 whitespace-nowrap shrink-0"
         >
-          {PORTFOLIO_DATA.profile.firstName}
+          MG
         </a>
 
         <div className="flex items-center gap-3 sm:gap-5">
