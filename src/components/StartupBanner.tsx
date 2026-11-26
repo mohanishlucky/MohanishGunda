@@ -6,6 +6,7 @@ import cartoonCityImg from '../assets/images/cartoon_mnc_startup_city_1795702744
 export const StartupBanner: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(true);
+  const [imageLoaded, setImageLoaded] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
   const reducedMotion = useReducedMotion();
 
@@ -43,13 +44,36 @@ export const StartupBanner: React.FC = () => {
 
       {/* Single Standard Cartoon MNC & Startup Buildings Banner (No Slideshow) */}
       <div className="relative aspect-[16/8.2] w-full overflow-hidden bg-[#080b12]">
+        {!imageLoaded && !imageFailed && (
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 flex items-center justify-center gap-2 bg-[#0d111a]"
+          >
+            {[0, 1, 2].map((i) => (
+              <motion.span
+                key={i}
+                className="h-2 w-2 rounded-full bg-white/75"
+                animate={reducedMotion ? undefined : { y: [0, -8, 0], opacity: [0.45, 1, 0.45] }}
+                transition={{
+                  duration: 0.65,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                  delay: i * 0.12,
+                }}
+              />
+            ))}
+          </div>
+        )}
         {!imageFailed ? (
           <img
             src={cartoonCityImg}
             alt="Cartoon illustration of multinational corporate skyscrapers and startup hub buildings at night"
             referrerPolicy="no-referrer"
+            onLoad={() => setImageLoaded(true)}
             onError={() => setImageFailed(true)}
-            className="h-full w-full object-cover object-center"
+            className={`h-full w-full object-cover object-center transition-opacity duration-500 ${
+              imageLoaded ? 'opacity-100' : 'opacity-0'
+            }`}
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#0f172a] via-[#090d16] to-[#111827] font-mono text-xs text-neutral-400">

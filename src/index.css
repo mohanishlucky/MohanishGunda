@@ -39,20 +39,20 @@
 .diagonal-hatch {
   background-image: repeating-linear-gradient(
     -45deg,
-    rgba(0, 0, 0, 0.05) 0px,
-    rgba(0, 0, 0, 0.05) 1px,
+    rgba(0, 0, 0, 0.065) 0px,
+    rgba(0, 0, 0, 0.065) 1px,
     transparent 1px,
-    transparent 9px
+    transparent 7px
   );
 }
 
 .dark .diagonal-hatch {
   background-image: repeating-linear-gradient(
     -45deg,
-    rgba(255, 255, 255, 0.045) 0px,
-    rgba(255, 255, 255, 0.045) 1px,
+    rgba(255, 255, 255, 0.065) 0px,
+    rgba(255, 255, 255, 0.065) 1px,
     transparent 1px,
-    transparent 9px
+    transparent 7px
   );
 }
 
@@ -79,4 +79,33 @@
 ::-webkit-scrollbar-thumb {
   background: #3f3f46;
   border-radius: 3px;
+}
+
+@keyframes skeletonShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 100%
+  );
+  animation: skeletonShimmer 1.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer::after {
+    animation: none;
+  }
 }

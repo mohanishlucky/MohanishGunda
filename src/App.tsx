@@ -28,11 +28,28 @@ import { YouCursor } from './components/YouCursor';
 import { CommandSearch } from './components/CommandSearch';
 import { ContactModal } from './components/ContactModal';
 import { NotesPage } from './components/NotesPage';
+import { PageLoader } from './components/PageLoader';
+import { MagneticText } from './components/MagneticText';
 
 const SectionDivider: React.FC = () => (
-  <div className="relative h-px w-full bg-black/10 dark:bg-white/10" aria-hidden="true">
-    <span className="absolute -left-[3.5px] -top-[2.5px] h-1.5 w-1.5 rounded-full border border-neutral-400 dark:border-neutral-500 bg-[#fafafa] dark:bg-[#0a0a0a]" />
-    <span className="absolute -right-[3.5px] -top-[2.5px] h-1.5 w-1.5 rounded-full border border-neutral-400 dark:border-neutral-500 bg-[#fafafa] dark:bg-[#0a0a0a]" />
+  <div
+    className="w-full border-y border-black/10 dark:border-white/10 diagonal-hatch"
+    aria-hidden="true"
+  >
+    <div className="relative mx-auto h-6 w-full max-w-[760px] border-x border-dashed border-black/15 dark:border-white/15">
+      <span className="absolute -left-[3.5px] -top-[3.5px] h-1.5 w-1.5 rounded-full border border-neutral-400 dark:border-neutral-500 bg-[#fafafa] dark:bg-[#0a0a0a]" />
+      <span className="absolute -right-[3.5px] -top-[3.5px] h-1.5 w-1.5 rounded-full border border-neutral-400 dark:border-neutral-500 bg-[#fafafa] dark:bg-[#0a0a0a]" />
+      <span className="absolute -left-[3.5px] -bottom-[3.5px] h-1.5 w-1.5 rounded-full border border-neutral-400 dark:border-neutral-500 bg-[#fafafa] dark:bg-[#0a0a0a]" />
+      <span className="absolute -right-[3.5px] -bottom-[3.5px] h-1.5 w-1.5 rounded-full border border-neutral-400 dark:border-neutral-500 bg-[#fafafa] dark:bg-[#0a0a0a]" />
+    </div>
+  </div>
+);
+
+const ColumnBand: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <div className="w-full">
+    <div className="mx-auto w-full max-w-[760px] border-x border-dashed border-black/15 dark:border-white/15 bg-white/95 dark:bg-[#0c0c0c]/95">
+      {children}
+    </div>
   </div>
 );
 
@@ -57,6 +74,7 @@ export default function App() {
   );
   const [activeTechTab, setActiveTechTab] = useState<TechCategory>('All');
   const [activeProjectFilter, setActiveProjectFilter] = useState<ProjectCategory>('All');
+  const [avatarLoaded, setAvatarLoaded] = useState(false);
   const [avatarError, setAvatarError] = useState(false);
   const [showQuoteCard, setShowQuoteCard] = useState(false);
   const [roleIndex, setRoleIndex] = useState(0);
@@ -110,19 +128,6 @@ export default function App() {
     return () => window.clearInterval(id);
   }, [reducedMotion, route]);
 
-  if (route === 'notes') {
-    return (
-      <>
-        <YouCursor />
-        <NotesPage
-          onNavigateHome={() => navigateTo('home')}
-          isDark={isDark}
-          onToggleTheme={() => setIsDark((d) => !d)}
-        />
-      </>
-    );
-  }
-
   const filteredTech =
     activeTechTab === 'All'
       ? PORTFOLIO_DATA.techStack
@@ -134,8 +139,31 @@ export default function App() {
       : PORTFOLIO_DATA.projects.filter((item) => item.category === activeProjectFilter);
 
   return (
-    <div id="top" className="blueprint-grid min-h-screen text-neutral-900 dark:text-[#ededed]">
+    <>
+      <PageLoader />
       <YouCursor />
+      {route === 'notes' ? (
+        <motion.div
+          key="notes-route"
+          initial={reducedMotion ? false : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <NotesPage
+            onNavigateHome={() => navigateTo('home')}
+            isDark={isDark}
+            onToggleTheme={() => setIsDark((d) => !d)}
+          />
+        </motion.div>
+      ) : (
+        <motion.div
+          key="home-route"
+          id="top"
+          initial={reducedMotion ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+          className="blueprint-grid min-h-screen text-neutral-900 dark:text-[#ededed]"
+        >
       <CommandSearch
         open={searchOpen}
         onClose={() => setSearchOpen(false)}
@@ -150,19 +178,19 @@ export default function App() {
       />
       <FloatingNav onNavigateNotes={() => navigateTo('notes')} />
 
-      {/* Centered Narrow Column (~760px) with Diagonal-Hatch Margin Strips */}
-      <div className="flex w-full justify-center">
-        <div className="hidden md:block flex-1 diagonal-hatch opacity-70" aria-hidden="true" />
-
-        <main className="w-full max-w-[760px] shrink-0 border-x border-dashed border-black/15 dark:border-white/15 bg-white/95 dark:bg-[#0c0c0c]/95">
-          {/* TOP BANNER: Animated Startup & Market Banner */}
+      {/* Centered Narrow Column (~760px) with Full-Width Horizontal Diagonal-Hatch Background Bands */}
+      <main className="w-full">
+        {/* TOP BANNER: Cartoon MNC & Startup Buildings Banner */}
+        <ColumnBand>
           <section className="px-5 pt-5 pb-6 sm:px-7 sm:pt-6">
             <StartupBanner />
           </section>
+        </ColumnBand>
 
-          <SectionDivider />
+        <SectionDivider />
 
-          {/* PROFILE HEADER & ABOUT */}
+        {/* PROFILE HEADER & ABOUT */}
+        <ColumnBand>
           <section id="about" className="scroll-mt-16 px-5 py-8 sm:px-7 sm:py-10">
             <Reveal>
               <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-6">
@@ -170,13 +198,24 @@ export default function App() {
                 <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl border border-black/15 dark:border-white/15 bg-neutral-100 dark:bg-[#141414]">
                   {!showQuoteCard ? (
                     !avatarError ? (
-                      <img
-                        src={PORTFOLIO_DATA.profile.avatarUrl}
-                        alt={`${PORTFOLIO_DATA.profile.fullName} portrait`}
-                        referrerPolicy="no-referrer"
-                        onError={() => setAvatarError(true)}
-                        className="h-full w-full object-cover object-top"
-                      />
+                      <>
+                        {!avatarLoaded && (
+                          <div
+                            aria-hidden="true"
+                            className="skeleton-shimmer absolute inset-0 overflow-hidden bg-neutral-200 dark:bg-[#1a1a1a]"
+                          />
+                        )}
+                        <img
+                          src={PORTFOLIO_DATA.profile.avatarUrl}
+                          alt={`${PORTFOLIO_DATA.profile.fullName} portrait`}
+                          referrerPolicy="no-referrer"
+                          onLoad={() => setAvatarLoaded(true)}
+                          onError={() => setAvatarError(true)}
+                          className={`h-full w-full object-cover object-top transition-opacity duration-300 ${
+                            avatarLoaded ? 'opacity-100' : 'opacity-0'
+                          }`}
+                        />
+                      </>
                     ) : (
                       <div className="flex h-full w-full items-center justify-center font-serif text-3xl text-neutral-400">
                         MG
@@ -255,17 +294,19 @@ export default function App() {
                         className="mt-2 h-1 w-1 shrink-0 rounded-full bg-neutral-400 dark:bg-neutral-500"
                         aria-hidden="true"
                       />
-                      <span>{bullet}</span>
+                      <MagneticText text={bullet} />
                     </li>
                   ))}
                 </ul>
               </div>
             </Reveal>
           </section>
+        </ColumnBand>
 
-          <SectionDivider />
+        <SectionDivider />
 
-          {/* CONTACT STRIP */}
+        {/* CONTACT STRIP */}
+        <ColumnBand>
           <section className="px-5 py-6 sm:px-7">
             <Reveal>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -305,10 +346,12 @@ export default function App() {
               </div>
             </Reveal>
           </section>
+        </ColumnBand>
 
-          <SectionDivider />
+        <SectionDivider />
 
-          {/* TECH STACK */}
+        {/* TECH STACK */}
+        <ColumnBand>
           <section id="tech-stack" className="scroll-mt-16 px-5 py-8 sm:px-7 sm:py-10">
             <Reveal>
               <div className="flex flex-col gap-4">
@@ -361,10 +404,12 @@ export default function App() {
               </div>
             </Reveal>
           </section>
+        </ColumnBand>
 
-          <SectionDivider />
+        <SectionDivider />
 
-          {/* PROJECTS */}
+        {/* PROJECTS */}
+        <ColumnBand>
           <section id="projects" className="scroll-mt-16 px-5 py-8 sm:px-7 sm:py-10">
             <Reveal>
               <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -502,10 +547,12 @@ export default function App() {
               </div>
             </Reveal>
           </section>
+        </ColumnBand>
 
-          <SectionDivider />
+        <SectionDivider />
 
-          {/* EXPERIENCE: Hanging Coming Soon Board */}
+        {/* EXPERIENCE: Hanging Coming Soon Board */}
+        <ColumnBand>
           <section id="experience" className="scroll-mt-16 px-5 py-8 sm:px-7 sm:py-10">
             <Reveal>
               <div className="flex items-baseline justify-between">
@@ -582,10 +629,12 @@ export default function App() {
               </div>
             </Reveal>
           </section>
+        </ColumnBand>
 
-          <SectionDivider />
+        <SectionDivider />
 
-          {/* HANGING "HIRE ME" NEON SIGN BAND */}
+        {/* HANGING "HIRE ME" NEON SIGN BAND */}
+        <ColumnBand>
           <HangingHireMeSign
             href={`mailto:${PORTFOLIO_DATA.profile.email}`}
             onOpenContact={() => setContactOpen(true)}
@@ -623,7 +672,7 @@ export default function App() {
                 </div>
 
                 <blockquote className="mt-8 max-w-lg font-serif text-xl italic text-neutral-700 dark:text-neutral-300 sm:text-2xl">
-                  {PORTFOLIO_DATA.footer.quote}
+                  <MagneticText text={PORTFOLIO_DATA.footer.quote} radius={76} maxLift={9} />
                 </blockquote>
 
                 <div className="mt-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-mono text-[11px] text-neutral-500">
@@ -636,10 +685,10 @@ export default function App() {
               </div>
             </Reveal>
           </footer>
-        </main>
-
-        <div className="hidden md:block flex-1 diagonal-hatch opacity-70" aria-hidden="true" />
-      </div>
-    </div>
+        </ColumnBand>
+      </main>
+        </motion.div>
+      )}
+    </>
   );
 }
