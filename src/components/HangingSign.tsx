@@ -54,12 +54,14 @@ export const HangingComingSoonBoard: React.FC<HangingComingSoonProps> = ({
             aria-hidden="true"
           />
 
-          <p className="font-mono text-lg sm:text-xl font-semibold tracking-[0.22em] text-neutral-900 dark:text-white dark:drop-shadow-[0_0_12px_rgba(255,255,255,0.28)]">
+          <p className="mx-auto max-w-[340px] text-balance font-mono text-base sm:text-lg font-semibold leading-snug tracking-[0.16em] text-neutral-900 dark:text-white dark:drop-shadow-[0_0_12px_rgba(255,255,255,0.28)]">
             {label}
           </p>
-          <p className="mt-1.5 max-w-[260px] text-[11px] leading-relaxed text-neutral-600 dark:text-neutral-400">
-            {sublabel}
-          </p>
+          {sublabel && (
+            <p className="mx-auto mt-1.5 max-w-[280px] text-[11px] leading-relaxed text-neutral-600 dark:text-neutral-400">
+              {sublabel}
+            </p>
+          )}
         </div>
       </motion.div>
     </div>

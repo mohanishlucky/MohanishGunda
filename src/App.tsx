@@ -545,6 +545,13 @@ export default function App() {
                   </article>
                 ))}
               </div>
+
+              <div className="mt-8">
+                <HangingComingSoonBoard
+                  label="BUILDING FULL STACK & AI / ML PROJECTS"
+                  sublabel="Next.js, AI Agents, RAG pipelines, and scalable web apps — shipping soon"
+                />
+              </div>
             </Reveal>
           </section>
         </ColumnBand>
