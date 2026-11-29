@@ -18,7 +18,6 @@ import {
   ProjectCategory,
 } from './data/portfolio';
 import { Navbar } from './components/Navbar';
-import { StartupBanner } from './components/StartupBanner';
 import { ProjectPreview } from './components/ProjectPreview';
 import { FloatingNav } from './components/FloatingNav';
 import { Reveal } from './components/Reveal';
@@ -180,15 +179,6 @@ export default function App() {
 
       {/* Centered Narrow Column (~760px) with Full-Width Horizontal Diagonal-Hatch Background Bands */}
       <main className="w-full">
-        {/* TOP BANNER: Cartoon MNC & Startup Buildings Banner */}
-        <ColumnBand>
-          <section className="px-5 pt-5 pb-6 sm:px-7 sm:pt-6">
-            <StartupBanner />
-          </section>
-        </ColumnBand>
-
-        <SectionDivider />
-
         {/* PROFILE HEADER & ABOUT */}
         <ColumnBand>
           <section id="about" className="scroll-mt-16 px-5 py-8 sm:px-7 sm:py-10">

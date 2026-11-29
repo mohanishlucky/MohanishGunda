@@ -64,12 +64,6 @@ export const PORTFOLIO_DATA = {
     linkedinUrl: 'https://www.linkedin.com/in/mohanishgunda/',
   },
 
-  startupBanner: {
-    playerName: 'MOHANISH',
-    adBoardText: 'BUILD · SHIP · SCALE · INVEST', // Editable: swap in your startup or brand name
-    matchDurationSeconds: 45,
-  },
-
   about: [
     'Final-year B.Tech. Electronics & Communication Engineering student at Vellore Institute of Technology - Amaravati, building across both embedded hardware and modern full-stack software.',
     'Interested in building startups, learning AI & ML (agents, RAG, LLM tooling), and exploring stock market trading, product strategy, and market dynamics.',
