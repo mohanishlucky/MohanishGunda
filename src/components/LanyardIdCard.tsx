@@ -16,7 +16,6 @@ import {
   FileText,
   Github,
   GripVertical,
-  Headphones,
   Linkedin,
   RotateCw,
 } from 'lucide-react';
@@ -96,7 +95,6 @@ export const LanyardIdCard: React.FC<LanyardIdCardProps> = ({
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedHandle, setCopiedHandle] = useState(false);
   const [avatarError, setAvatarError] = useState(false);
-  const [coverError, setCoverError] = useState(false);
   const [activeCell, setActiveCell] = useState<string | null>(null);
 
   // Interactive avatar mood bubble state
@@ -894,56 +892,28 @@ export const LanyardIdCard: React.FC<LanyardIdCardProps> = ({
                     </button>
                   </div>
 
-                  {/* Clickable Spotify Track Card */}
-                  <a
-                    href={PORTFOLIO_DATA.recentlyListening.spotifyUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    tabIndex={flipped ? 0 : -1}
+                  {/* Embedded Playable Spotify Track Player: Veezha Veera */}
+                  <div
+                    data-interactive="true"
                     onPointerDown={stopPropagation}
                     onClick={stopPropagation}
-                    aria-label={`Open ${PORTFOLIO_DATA.recentlyListening.title} on Spotify`}
-                    className="group relative z-20 flex w-full sm:w-[274px] items-center gap-3 rounded-xl border border-black/10 dark:border-white/12 bg-white/90 dark:bg-[#15161c] p-2.5 shadow-sm transition-all duration-150 hover:border-emerald-500/55 hover:shadow-md cursor-pointer"
+                    className="relative z-20 w-full sm:w-[356px] overflow-hidden rounded-xl border border-black/15 dark:border-white/15 bg-[#121212] shadow-sm"
                   >
-                    <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg border border-black/10 dark:border-white/10 bg-[#2a0608]">
-                      {!coverError ? (
-                        <img
-                          src={PORTFOLIO_DATA.recentlyListening.coverUrl}
-                          alt={PORTFOLIO_DATA.recentlyListening.coverAlt}
-                          referrerPolicy="no-referrer"
-                          draggable={false}
-                          onError={() => setCoverError(true)}
-                          style={{
-                            position: 'absolute',
-                            width: '200.287%',
-                            maxWidth: 'none',
-                            height: 'auto',
-                            left: '-48.276%',
-                            top: '-3.736%',
-                          }}
-                        />
-                      ) : (
-                        <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-red-950 via-red-900 to-black text-red-200">
-                          <Headphones className="h-5 w-5" />
-                        </div>
-                      )}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between gap-1">
-                        <p className="truncate font-sans text-sm font-semibold leading-tight text-neutral-950 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
-                          {PORTFOLIO_DATA.recentlyListening.title}
-                        </p>
-                        <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-emerald-500" />
-                      </div>
-                      <p className="mt-0.5 truncate font-sans text-[11px] text-neutral-600 dark:text-neutral-400">
-                        {PORTFOLIO_DATA.recentlyListening.artist}
-                      </p>
-                      <p className="mt-1.5 inline-flex items-center gap-1.5 font-mono text-[9.5px] tracking-[0.08em] text-neutral-500 dark:text-neutral-400">
-                        <Headphones className="h-2.5 w-2.5 text-emerald-500" />
-                        PLAY ON SPOTIFY
-                      </p>
-                    </div>
-                  </a>
+                    <iframe
+                      title={`${PORTFOLIO_DATA.recentlyListening.title} — Spotify Player`}
+                      src={PORTFOLIO_DATA.recentlyListening.spotifyEmbedUrl}
+                      width="100%"
+                      height="80"
+                      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                      loading="lazy"
+                      tabIndex={flipped ? 0 : -1}
+                      style={{
+                        border: 0,
+                        display: 'block',
+                        pointerEvents: flipped ? 'auto' : 'none',
+                      }}
+                    />
+                  </div>
                 </div>
 
                 {/* Back Bottom Strip */}

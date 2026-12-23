@@ -81,6 +81,8 @@ export const PORTFOLIO_DATA = {
     coverUrl: '/assets/aistudio/image_c6b74ba1.png',
     coverAlt: 'Veezha Veera album artwork from O.M: Operation Mole',
     spotifyUrl: 'https://open.spotify.com/track/2ch1SJBrQ4Q4j6kGDJfbPz?autoplay_ok=1',
+    spotifyEmbedUrl:
+      'https://open.spotify.com/embed/track/2ch1SJBrQ4Q4j6kGDJfbPz?utm_source=generator&theme=0',
   },
 
   about: [

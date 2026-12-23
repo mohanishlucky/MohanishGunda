@@ -28,7 +28,6 @@ import { ContactModal } from './components/ContactModal';
 import { NotesPage } from './components/NotesPage';
 import { PageLoader } from './components/PageLoader';
 import { MagneticText } from './components/MagneticText';
-import { SnowfallOverlay } from './components/SnowfallOverlay';
 
 const SectionDivider: React.FC = () => (
   <div
@@ -128,7 +127,6 @@ export default function App() {
     <>
       <PageLoader />
       <YouCursor />
-      <SnowfallOverlay isDark={isDark} />
       {route === 'notes' ? (
         <motion.div
           key="notes-route"
