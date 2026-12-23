@@ -20,7 +20,7 @@ export const YouCursor: React.FC = () => {
     let currentY = -100;
     let rafId = 0;
 
-    const onMouseMove = (e: MouseEvent) => {
+    const onMove = (e: PointerEvent | MouseEvent) => {
       targetX = e.clientX;
       targetY = e.clientY;
       setVisible(true);
@@ -39,12 +39,14 @@ export const YouCursor: React.FC = () => {
       rafId = requestAnimationFrame(animate);
     };
 
-    window.addEventListener('mousemove', onMouseMove, { passive: true });
+    window.addEventListener('pointermove', onMove, { passive: true });
+    window.addEventListener('mousemove', onMove, { passive: true });
     document.addEventListener('mouseleave', onMouseLeave);
     rafId = requestAnimationFrame(animate);
 
     return () => {
-      window.removeEventListener('mousemove', onMouseMove);
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('mousemove', onMove);
       document.removeEventListener('mouseleave', onMouseLeave);
       cancelAnimationFrame(rafId);
     };

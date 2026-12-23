@@ -1,8 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import {
   ArrowUpRight,
-  MapPin,
   Github,
   Linkedin,
   Mail,
@@ -10,7 +9,6 @@ import {
   ExternalLink,
   Award,
   GraduationCap,
-  RotateCw,
 } from 'lucide-react';
 import {
   PORTFOLIO_DATA,
@@ -18,6 +16,7 @@ import {
   ProjectCategory,
 } from './data/portfolio';
 import { Navbar } from './components/Navbar';
+import { LanyardIdCard } from './components/LanyardIdCard';
 import { ProjectPreview } from './components/ProjectPreview';
 import { FloatingNav } from './components/FloatingNav';
 import { Reveal } from './components/Reveal';
@@ -29,6 +28,7 @@ import { ContactModal } from './components/ContactModal';
 import { NotesPage } from './components/NotesPage';
 import { PageLoader } from './components/PageLoader';
 import { MagneticText } from './components/MagneticText';
+import { SnowfallOverlay } from './components/SnowfallOverlay';
 
 const SectionDivider: React.FC = () => (
   <div
@@ -73,10 +73,6 @@ export default function App() {
   );
   const [activeTechTab, setActiveTechTab] = useState<TechCategory>('All');
   const [activeProjectFilter, setActiveProjectFilter] = useState<ProjectCategory>('All');
-  const [avatarLoaded, setAvatarLoaded] = useState(false);
-  const [avatarError, setAvatarError] = useState(false);
-  const [showQuoteCard, setShowQuoteCard] = useState(false);
-  const [roleIndex, setRoleIndex] = useState(0);
   const [searchOpen, setSearchOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
   const [isDark, setIsDark] = useState(true);
@@ -118,15 +114,6 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [route]);
 
-  // Animated scrolling role cycle under name
-  useEffect(() => {
-    if (reducedMotion || route !== 'home') return;
-    const id = window.setInterval(() => {
-      setRoleIndex((prev) => (prev + 1) % PORTFOLIO_DATA.profile.roles.length);
-    }, 2600);
-    return () => window.clearInterval(id);
-  }, [reducedMotion, route]);
-
   const filteredTech =
     activeTechTab === 'All'
       ? PORTFOLIO_DATA.techStack
@@ -141,6 +128,7 @@ export default function App() {
     <>
       <PageLoader />
       <YouCursor />
+      <SnowfallOverlay isDark={isDark} />
       {route === 'notes' ? (
         <motion.div
           key="notes-route"
@@ -178,118 +166,11 @@ export default function App() {
       <FloatingNav onNavigateNotes={() => navigateTo('notes')} />
 
       {/* Centered Narrow Column (~760px) with Full-Width Horizontal Diagonal-Hatch Background Bands */}
-      <main className="w-full">
-        {/* PROFILE HEADER & ABOUT */}
+      <main className="w-full overflow-x-clip">
+        {/* HANGING LANYARD ID CARD HERO */}
         <ColumnBand>
-          <section id="about" className="scroll-mt-16 px-5 py-8 sm:px-7 sm:py-10">
-            <Reveal>
-              <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-6">
-                {/* Interactive Avatar with Corner Toggle Button (Photo <-> Quote Tile) */}
-                <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl border border-black/15 dark:border-white/15 bg-neutral-100 dark:bg-[#141414]">
-                  {!showQuoteCard ? (
-                    !avatarError ? (
-                      <>
-                        {!avatarLoaded && (
-                          <div
-                            aria-hidden="true"
-                            className="skeleton-shimmer absolute inset-0 overflow-hidden bg-neutral-200 dark:bg-[#1a1a1a]"
-                          />
-                        )}
-                        <img
-                          src={PORTFOLIO_DATA.profile.avatarUrl}
-                          alt={`${PORTFOLIO_DATA.profile.fullName} portrait`}
-                          referrerPolicy="no-referrer"
-                          onLoad={() => setAvatarLoaded(true)}
-                          onError={() => setAvatarError(true)}
-                          className={`h-full w-full object-cover object-top transition-opacity duration-300 ${
-                            avatarLoaded ? 'opacity-100' : 'opacity-0'
-                          }`}
-                        />
-                      </>
-                    ) : (
-                      <div className="flex h-full w-full items-center justify-center font-serif text-3xl text-neutral-400">
-                        MG
-                      </div>
-                    )
-                  ) : (
-                    <div className="flex h-full w-full flex-col justify-center bg-[#1e12c8] p-2.5 text-white select-none">
-                      <p className="font-sans text-[12px] font-medium leading-[1.12] tracking-tight">
-                        i&nbsp;&nbsp;was
-                        <br />
-                        &nbsp;&nbsp;&nbsp;&nbsp;created
-                        <br />
-                        &nbsp;&nbsp;to
-                        <br />
-                        create.
-                      </p>
-                    </div>
-                  )}
-
-                  <button
-                    type="button"
-                    onClick={() => setShowQuoteCard((prev) => !prev)}
-                    aria-label={
-                      showQuoteCard ? 'Show profile photo' : 'Flip avatar card'
-                    }
-                    title={showQuoteCard ? 'Show photo' : 'Flip avatar'}
-                    className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full border border-white/20 bg-black/75 text-white/85 backdrop-blur-sm transition-transform duration-200 hover:scale-105 hover:text-white cursor-pointer"
-                  >
-                    <RotateCw className="h-3 w-3" />
-                  </button>
-                </div>
-
-                <div className="min-w-0">
-                  <h1 className="chromatic-name font-serif text-4xl tracking-tight text-neutral-950 dark:text-white sm:text-5xl text-balance">
-                    {PORTFOLIO_DATA.profile.fullName}
-                  </h1>
-
-                  {/* Animated scrolling role line under name */}
-                  <div className="relative mt-1.5 h-5 overflow-hidden font-mono text-xs sm:text-[13px] text-neutral-600 dark:text-neutral-300">
-                    {reducedMotion ? (
-                      <span>{PORTFOLIO_DATA.profile.roles[0]}</span>
-                    ) : (
-                      <AnimatePresence mode="wait">
-                        <motion.span
-                          key={PORTFOLIO_DATA.profile.roles[roleIndex]}
-                          initial={{ opacity: 0, y: 12 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -12 }}
-                          transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                          className="block whitespace-nowrap"
-                        >
-                          {PORTFOLIO_DATA.profile.roles[roleIndex]}
-                        </motion.span>
-                      </AnimatePresence>
-                    )}
-                  </div>
-
-                  <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
-                    <span className="inline-flex items-center gap-1.5">
-                      <MapPin className="h-3 w-3 text-neutral-400 dark:text-neutral-500" />
-                      {PORTFOLIO_DATA.profile.location}
-                    </span>
-                    <span aria-hidden="true">·</span>
-                    <span>{PORTFOLIO_DATA.profile.degreeLine}</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* ABOUT: 3 concise bullets */}
-              <div className="mt-7">
-                <h2 className="font-serif text-2xl text-neutral-950 dark:text-white">About</h2>
-                <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
-                  {PORTFOLIO_DATA.about.map((bullet, idx) => (
-                    <li key={idx} className="flex items-start gap-3">
-                      <span
-                        className="mt-2 h-1 w-1 shrink-0 rounded-full bg-neutral-400 dark:bg-neutral-500"
-                        aria-hidden="true"
-                      />
-                      <MagneticText text={bullet} />
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
+          <section id="about" className="scroll-mt-16 px-2 sm:px-5">
+            <LanyardIdCard onNavigateNotes={() => navigateTo('notes')} />
           </section>
         </ColumnBand>
 

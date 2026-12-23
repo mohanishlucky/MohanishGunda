@@ -57,11 +57,30 @@ export const PORTFOLIO_DATA = {
     location: 'Amaravati, India',
     email: 'mohanishgunda@gmail.com',
     phone: '+91-6305245688',
-    avatarUrl: '/assets/aistudio/Passport_Size_Photo_af4d9a7e.jpeg',
+    avatarUrl: '/assets/aistudio/image_a69538da.png',
     avatarQuote: 'i was created to create.',
     resumeUrl: '/assets/aistudio/Updated_Resume_0444e700.pdf',
     githubUrl: 'https://github.com/mohanishlucky',
     linkedinUrl: 'https://www.linkedin.com/in/mohanishgunda/',
+  },
+
+  idCard: {
+    handle: '@mohanishlucky · mg',
+    statusLabel: 'available',
+    headlineLead: "Hi, I'm ",
+    headlineAccent: 'Mohanish',
+    summary:
+      'Focused on custom Embedded Linux, IoT health telemetry, full-stack web apps, AI agents & RAG tooling, and early-stage startup ideas.',
+    githubHandle: 'GITHUB · @mohanishlucky',
+  },
+
+  recentlyListening: {
+    title: 'Veezha Veera',
+    artist: 'Sai Abhyankkar · O.M: Operation Mole',
+    status: 'RECENTLY LISTENING',
+    coverUrl: '/assets/aistudio/image_c6b74ba1.png',
+    coverAlt: 'Veezha Veera album artwork from O.M: Operation Mole',
+    spotifyUrl: 'https://open.spotify.com/track/2ch1SJBrQ4Q4j6kGDJfbPz?autoplay_ok=1',
   },
 
   about: [
