@@ -69,12 +69,12 @@ function buildNameMatrix(word: string): (string | null)[][] {
             const hash = (targetR * 31 + targetC * 17 + targetR * targetC * 7) % 19;
             grid[targetR][targetC] =
               hash === 0 || hash === 11 || hash === 5
-                ? '#ef4444'
+                ? '#ffffff'
                 : hash === 2 || hash === 7 || hash === 14
-                  ? '#fb7185'
+                  ? '#e5e5e5'
                   : hash % 3 === 0
-                    ? '#dc2626'
-                    : '#f4f4f5';
+                    ? '#a3a3a3'
+                    : '#f5f5f5';
           }
         }
       }
@@ -147,7 +147,7 @@ export const LanyardIdCard: React.FC<LanyardIdCardProps> = ({
   const holoBackground = useTransform(
     holoPos,
     (pos) =>
-      `linear-gradient(115deg, transparent calc(${pos} - 34%), rgba(255,255,255,0.12) calc(${pos} - 14%), rgba(251,113,133,0.14) calc(${pos} - 4%), rgba(253,224,71,0.1) calc(${pos} + 5%), rgba(56,189,248,0.12) calc(${pos} + 14%), transparent calc(${pos} + 32%))`
+      `linear-gradient(115deg, transparent calc(${pos} - 34%), rgba(255,255,255,0.06) calc(${pos} - 14%), rgba(255,255,255,0.14) calc(${pos} - 2%), rgba(212,212,216,0.1) calc(${pos} + 8%), rgba(255,255,255,0.05) calc(${pos} + 16%), transparent calc(${pos} + 32%))`
   );
 
   const pendulumRotate = useTransform(
@@ -355,14 +355,14 @@ export const LanyardIdCard: React.FC<LanyardIdCardProps> = ({
       >
         <defs>
           <linearGradient id="strap-metal-l" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#d4d0c7" />
-            <stop offset="50%" stopColor="#faf8f5" />
-            <stop offset="100%" stopColor="#cbc6bc" />
+            <stop offset="0%" stopColor="#e5e5e5" />
+            <stop offset="50%" stopColor="#ffffff" />
+            <stop offset="100%" stopColor="#d4d4d4" />
           </linearGradient>
           <linearGradient id="strap-metal-r" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#cfcac0" />
-            <stop offset="50%" stopColor="#faf8f5" />
-            <stop offset="100%" stopColor="#d6d2c9" />
+            <stop offset="0%" stopColor="#d4d4d4" />
+            <stop offset="50%" stopColor="#ffffff" />
+            <stop offset="100%" stopColor="#e5e5e5" />
           </linearGradient>
         </defs>
 
@@ -376,7 +376,7 @@ export const LanyardIdCard: React.FC<LanyardIdCardProps> = ({
         <motion.path
           d={leftStrapPath}
           fill="none"
-          stroke="#b91c1c"
+          stroke="#111111"
           strokeWidth="25"
           strokeLinecap="butt"
         />
@@ -399,7 +399,7 @@ export const LanyardIdCard: React.FC<LanyardIdCardProps> = ({
         <motion.path
           d={rightStrapPath}
           fill="none"
-          stroke="#b91c1c"
+          stroke="#111111"
           strokeWidth="25"
           strokeLinecap="butt"
         />
@@ -446,11 +446,11 @@ export const LanyardIdCard: React.FC<LanyardIdCardProps> = ({
           className="pointer-events-none relative z-30 -mb-5 flex flex-col items-center"
         >
           <div className="h-5 w-7 rounded-t-[4px] rounded-b-[5px] border border-neutral-500/80 bg-gradient-to-r from-neutral-500 via-neutral-100 to-neutral-600 shadow-[0_3px_10px_rgba(0,0,0,0.55)]">
-            <div className="mt-1 h-[2px] w-full bg-red-600" />
+            <div className="mt-1 h-[2px] w-full bg-neutral-950" />
             <div className="mt-1.5 h-px w-full bg-neutral-700/70" />
           </div>
-          <div className="h-3.5 w-3.5 border-x border-b border-red-600/80 bg-[#f0ede6]" />
-          <div className="-mt-1 h-3 w-3 rounded-full border-2 border-neutral-300 bg-neutral-800 shadow-sm" />
+          <div className="h-3.5 w-3.5 border-x border-b border-neutral-900 bg-white" />
+          <div className="-mt-1 h-3 w-3 rounded-full border-2 border-neutral-300 bg-neutral-900 shadow-sm" />
           <div className="-mt-0.5 h-3.5 w-[3px] rounded-b-full bg-gradient-to-b from-neutral-200 to-neutral-500" />
         </motion.div>
 
@@ -486,7 +486,7 @@ export const LanyardIdCard: React.FC<LanyardIdCardProps> = ({
                 transformStyle: 'preserve-3d',
                 touchAction: 'none',
               }}
-              className={`relative w-full aspect-auto min-h-[420px] sm:aspect-[1.68/1] sm:min-h-0 outline-none focus-visible:ring-2 focus-visible:ring-red-500/80 ${
+              className={`relative w-full aspect-auto min-h-[420px] sm:aspect-[1.68/1] sm:min-h-0 outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white ${
                 dragging ? 'cursor-grabbing' : 'cursor-grab'
               }`}
             >
@@ -519,7 +519,7 @@ export const LanyardIdCard: React.FC<LanyardIdCardProps> = ({
                   maskComposite: 'intersect',
                   WebkitMaskComposite: 'source-in',
                 }}
-                className="relative sm:absolute sm:inset-0 flex h-full min-h-[420px] sm:min-h-0 w-full bg-gradient-to-br from-neutral-300 via-red-500/45 to-neutral-500/70 dark:from-white/30 dark:via-red-500/45 dark:to-white/15 p-[2px]"
+                className="relative sm:absolute sm:inset-0 flex h-full min-h-[420px] sm:min-h-0 w-full bg-gradient-to-br from-black via-neutral-500 to-black dark:from-white/80 dark:via-neutral-500 dark:to-white/25 p-[2px]"
               >
                 <div
                   style={{
@@ -532,7 +532,7 @@ export const LanyardIdCard: React.FC<LanyardIdCardProps> = ({
                     maskComposite: 'intersect',
                     WebkitMaskComposite: 'source-in',
                   }}
-                  className="relative flex h-full min-h-[416px] sm:min-h-0 w-full flex-col justify-between overflow-hidden bg-[#f7f7f8] dark:bg-[#0f1014] px-7 py-6 sm:px-9 sm:py-7"
+                  className="relative flex h-full min-h-[416px] sm:min-h-0 w-full flex-col justify-between overflow-hidden bg-white dark:bg-[#050505] px-7 py-6 sm:px-9 sm:py-7"
                 >
                 {/* Clean subtle studio dot texture */}
                 <div
@@ -565,8 +565,8 @@ export const LanyardIdCard: React.FC<LanyardIdCardProps> = ({
                       <span className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-neutral-900 dark:text-white">
                         {PORTFOLIO_DATA.profile.fullName}
                       </span>
-                      <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-medium text-emerald-700 dark:text-emerald-400">
-                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                      <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-medium text-neutral-700 dark:text-neutral-300">
+                        <span className="h-1.5 w-1.5 rounded-full bg-neutral-950 dark:bg-white" />
                         {PORTFOLIO_DATA.idCard.statusLabel}
                       </span>
                     </div>
@@ -587,7 +587,7 @@ export const LanyardIdCard: React.FC<LanyardIdCardProps> = ({
                           animate={{ opacity: 1, y: 0, scale: 1 }}
                           exit={{ opacity: 0, y: -4, scale: 0.94 }}
                           transition={{ duration: 0.18 }}
-                          className="pointer-events-none absolute -bottom-7 right-0 z-30 whitespace-nowrap rounded-full border border-red-500/35 bg-neutral-950 px-2.5 py-0.5 font-mono text-[9.5px] font-medium text-white shadow-lg"
+                          className="pointer-events-none absolute -bottom-7 right-0 z-30 whitespace-nowrap rounded-full border border-white/25 bg-black px-2.5 py-0.5 font-mono text-[9.5px] font-medium text-white shadow-lg"
                         >
                           {AVATAR_MOODS[moodIdx]}
                         </motion.span>
@@ -604,7 +604,7 @@ export const LanyardIdCard: React.FC<LanyardIdCardProps> = ({
                       whileTap={reducedMotion ? undefined : { scale: 0.92, rotate: 4 }}
                       title="Tap avatar"
                       aria-label={`Tap Mohanish's avatar (${AVATAR_MOODS[moodIdx]})`}
-                      className="relative h-16 w-16 sm:h-[76px] sm:w-[76px] shrink-0 overflow-hidden rounded-2xl border-2 border-red-600/80 dark:border-red-500/75 bg-[#595956] shadow-[0_10px_24px_rgba(0,0,0,0.35)] transition-colors hover:border-red-500 cursor-pointer"
+                      className="relative h-16 w-16 sm:h-[76px] sm:w-[76px] shrink-0 overflow-hidden rounded-2xl border-2 border-neutral-900 dark:border-white bg-neutral-900 shadow-[0_10px_24px_rgba(0,0,0,0.35)] transition-colors hover:border-neutral-600 dark:hover:border-neutral-300 cursor-pointer"
                     >
                       {!avatarError ? (
                         <img
@@ -629,7 +629,7 @@ export const LanyardIdCard: React.FC<LanyardIdCardProps> = ({
                   <div className="min-w-0 flex-1 sm:max-w-[335px]">
                     <h1 className="font-sans text-[clamp(1.85rem,4.3vw,2.5rem)] font-bold leading-[1.08] tracking-[-0.035em] text-neutral-950 dark:text-white text-balance">
                       {PORTFOLIO_DATA.idCard.headlineLead}
-                      <span className="bg-gradient-to-r from-[#dc2626] via-[#ef4444] to-[#fb7185] bg-clip-text text-transparent">
+                      <span className="bg-gradient-to-r from-neutral-950 via-neutral-600 to-neutral-950 dark:from-white dark:via-neutral-400 dark:to-white bg-clip-text text-transparent">
                         {PORTFOLIO_DATA.idCard.headlineAccent}
                       </span>
                     </h1>
@@ -656,7 +656,7 @@ export const LanyardIdCard: React.FC<LanyardIdCardProps> = ({
                   >
                     {copiedHandle ? (
                       <>
-                        <Check className="h-3 w-3 text-emerald-500" />
+                        <Check className="h-3 w-3 text-neutral-950 dark:text-white" />
                         copied
                       </>
                     ) : (
@@ -672,7 +672,7 @@ export const LanyardIdCard: React.FC<LanyardIdCardProps> = ({
                       e.stopPropagation();
                       setFlipped(true);
                     }}
-                    className="inline-flex items-center gap-1.5 font-mono text-[11px] text-neutral-600 dark:text-neutral-400 transition-colors hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 font-mono text-[11px] text-neutral-600 dark:text-neutral-400 transition-colors hover:text-black dark:hover:text-white cursor-pointer"
                   >
                     click card to flip
                     <RotateCw className="h-3 w-3" />
@@ -699,7 +699,7 @@ export const LanyardIdCard: React.FC<LanyardIdCardProps> = ({
                   maskComposite: 'intersect',
                   WebkitMaskComposite: 'source-in',
                 }}
-                className="absolute inset-0 flex h-full w-full bg-gradient-to-br from-neutral-300 via-red-500/45 to-neutral-500/70 dark:from-white/30 dark:via-red-500/45 dark:to-white/15 p-[2px]"
+                className="absolute inset-0 flex h-full w-full bg-gradient-to-br from-black via-neutral-500 to-black dark:from-white/80 dark:via-neutral-500 dark:to-white/25 p-[2px]"
               >
                 <div
                   style={{
@@ -712,7 +712,7 @@ export const LanyardIdCard: React.FC<LanyardIdCardProps> = ({
                     maskComposite: 'intersect',
                     WebkitMaskComposite: 'source-in',
                   }}
-                  className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-[#f7f7f8] dark:bg-[#0f1014] px-7 py-5 sm:px-9 sm:py-6"
+                  className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-white dark:bg-[#050505] px-7 py-5 sm:px-9 sm:py-6"
                 >
                 <div
                   aria-hidden="true"
@@ -737,7 +737,7 @@ export const LanyardIdCard: React.FC<LanyardIdCardProps> = ({
 
                 {/* Back Top Label Row */}
                 <div className="relative z-10 mt-3 flex items-center justify-between gap-2 font-mono text-[10px] sm:text-[10.5px] tracking-[0.14em] text-neutral-500 dark:text-neutral-400">
-                  <span className="font-semibold text-red-600 dark:text-red-400">
+                  <span className="font-semibold text-neutral-950 dark:text-white">
                     FIND ME
                   </span>
                   <span className="truncate">{PORTFOLIO_DATA.idCard.githubHandle}</span>
@@ -746,7 +746,7 @@ export const LanyardIdCard: React.FC<LanyardIdCardProps> = ({
                 {/* Glowing Dot-Matrix Name Grid */}
                 <div
                   onMouseLeave={() => setActiveCell(null)}
-                  className="relative z-10 mt-2.5 overflow-hidden rounded-xl border border-black/10 dark:border-white/10 bg-neutral-200/80 dark:bg-[#090a0d] p-2 sm:p-2.5"
+                  className="relative z-10 mt-2.5 overflow-hidden rounded-xl border border-black/20 dark:border-white/15 bg-black p-2 sm:p-2.5"
                 >
                   <div
                     className="grid w-full gap-[2px] sm:gap-[3px]"
@@ -773,7 +773,7 @@ export const LanyardIdCard: React.FC<LanyardIdCardProps> = ({
                             }}
                           >
                             {!color && !isHovered && (
-                              <span className="block h-full w-full rounded-[2px] bg-black/[0.06] dark:bg-white/[0.06]" />
+                              <span className="block h-full w-full rounded-[2px] bg-white/[0.08]" />
                             )}
                           </span>
                         );
@@ -832,7 +832,7 @@ export const LanyardIdCard: React.FC<LanyardIdCardProps> = ({
                   >
                     {copiedEmail ? (
                       <>
-                        <Check className="h-3 w-3 text-emerald-500" />
+                        <Check className="h-3 w-3 text-neutral-950 dark:text-white" />
                         Copied
                       </>
                     ) : (

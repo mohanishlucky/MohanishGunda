@@ -22,6 +22,7 @@ export interface ProjectItem {
   category: Exclude<ProjectCategory, 'All'>;
   description: string;
   tags: string[];
+  techUsed: string[];
   isLive?: boolean;
   isFeatured?: boolean;
   liveUrl?: string;
@@ -203,6 +204,15 @@ export const PORTFOLIO_DATA = {
       description:
         'Built a custom Embedded Linux stack for Raspberry Pi 4 (AArch64 toolchain, U-Boot, Linux kernel, Buildroot rootfs) with character device drivers and high-resolution timer stepper control validated via encoder and logic analyzer.',
       tags: ['Embedded Linux', 'AArch64', 'U-Boot', 'Buildroot', 'Kernel Drivers'],
+      techUsed: [
+        'C',
+        'Embedded C',
+        'Raspberry Pi 4',
+        'U-Boot & Buildroot',
+        'Linux Character Drivers',
+        'Logic Analyzer',
+        'Ubuntu Linux',
+      ],
       isFeatured: true,
       isLive: false,
       githubUrl: 'https://github.com/mohanishlucky',
@@ -216,6 +226,13 @@ export const PORTFOLIO_DATA = {
       description:
         'Engineered ESP8266 Embedded C firmware integrating MAX30102 and MPU6050 over I2C for real-time heart rate, SpO2, activity, and fall detection with moving-average filtering and 3-second HTTP POST backend telemetry.',
       tags: ['Embedded C', 'ESP8266', 'I2C', 'MAX30102', 'MPU6050'],
+      techUsed: [
+        'C',
+        'Embedded C',
+        'ESP8266',
+        'UART / SPI / I2C',
+        'REST APIs',
+      ],
       isFeatured: true,
       isLive: true,
       githubUrl: 'https://github.com/mohanishlucky',
@@ -229,6 +246,12 @@ export const PORTFOLIO_DATA = {
       description:
         'Developed an ESP32 controller integrating DHT11, LDR, and ultrasonic sensors with a 2-channel relay for automated lighting and fan control, hardware AUTO/MANUAL switching, and an onboard Wi-Fi web interface.',
       tags: ['ESP32', 'Embedded C', 'ESP32 WebServer', 'Sensors', 'Relay'],
+      techUsed: [
+        'C',
+        'Embedded C',
+        'ESP32',
+        'ESP32 WebServer',
+      ],
       isFeatured: false,
       isLive: true,
       githubUrl: 'https://github.com/mohanishlucky',
@@ -242,6 +265,11 @@ export const PORTFOLIO_DATA = {
       description:
         'Developed an IoT-based Forest Anti-Poaching System using Arduino Uno, ESP8266, and Embedded C++ to detect illegal logging, forest fires, and intrusions via MPU6050, Flame, Sound, and DHT11 sensors on a solar-powered ESP-NOW/RF wireless sensor network with GPS tracking, OLED monitoring, and buzzer alerts.',
       tags: ['Embedded C++', 'Arduino Uno', 'ESP8266', 'ESP-NOW / RF', 'GPS & OLED'],
+      techUsed: [
+        'C++',
+        'Arduino',
+        'ESP8266',
+      ],
       isFeatured: false,
       isLive: false,
       githubUrl: 'https://github.com/mohanishlucky',

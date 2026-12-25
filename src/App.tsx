@@ -9,6 +9,8 @@ import {
   ExternalLink,
   Award,
   GraduationCap,
+  X,
+  ArrowDown,
 } from 'lucide-react';
 import {
   PORTFOLIO_DATA,
@@ -71,12 +73,22 @@ export default function App() {
     window.location.pathname === '/notes' ? 'notes' : 'home'
   );
   const [activeTechTab, setActiveTechTab] = useState<TechCategory>('All');
+  const [selectedTech, setSelectedTech] = useState<string | null>(null);
   const [activeProjectFilter, setActiveProjectFilter] = useState<ProjectCategory>('All');
   const [searchOpen, setSearchOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
   const [isDark, setIsDark] = useState(true);
 
   const reducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (!selectedTech) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedTech(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedTech]);
 
   const navigateTo = useCallback((target: 'home' | 'notes') => {
     const nextPath = target === 'notes' ? '/notes' : '/';
@@ -122,6 +134,45 @@ export default function App() {
     activeProjectFilter === 'All'
       ? PORTFOLIO_DATA.projects
       : PORTFOLIO_DATA.projects.filter((item) => item.category === activeProjectFilter);
+
+  const getMatchCountForTech = useCallback(
+    (techName: string) =>
+      PORTFOLIO_DATA.projects.filter((p) => p.techUsed.includes(techName)).length,
+    []
+  );
+
+  const selectedMatchCount = selectedTech ? getMatchCountForTech(selectedTech) : 0;
+
+  const doesTagMatchSelected = (tag: string, techName: string) => {
+    const t = tag.toLowerCase();
+    const s = techName.toLowerCase();
+    if (t === s) return true;
+    if (s === 'u-boot & buildroot') return t.includes('u-boot') || t.includes('buildroot');
+    if (s === 'linux character drivers') return t.includes('kernel driver');
+    if (s === 'uart / spi / i2c') return t === 'i2c' || t === 'spi' || t === 'uart';
+    if (s === 'arduino') return t.includes('arduino');
+    if (s === 'c++') return t.includes('c++');
+    if (s === 'esp32') return t === 'esp32' || t.startsWith('esp32');
+    return false;
+  };
+
+  const handleTechBadgeClick = (techName: string) => {
+    if (selectedTech === techName) {
+      setSelectedTech(null);
+      return;
+    }
+    setSelectedTech(techName);
+    if (getMatchCountForTech(techName) > 0) {
+      setActiveProjectFilter('All');
+    }
+  };
+
+  const scrollToProjects = () => {
+    const el = document.getElementById('projects');
+    if (el) {
+      el.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+    }
+  };
 
   return (
     <>
@@ -229,7 +280,7 @@ export default function App() {
                     Tech Stack
                   </h2>
                   <p className="mt-1 text-xs text-neutral-600 dark:text-neutral-400">
-                    Full-stack web, AI/ML frameworks, cloud tooling, and dedicated embedded systems.
+                    Click any tool to highlight the projects built with it.
                   </p>
                 </div>
 
@@ -261,16 +312,87 @@ export default function App() {
               </div>
 
               <div className="mt-5 flex flex-wrap gap-2">
-                {filteredTech.map((tech) => (
-                  <div
-                    key={tech.name}
-                    className="inline-flex items-center gap-2 rounded-lg border border-black/12 dark:border-white/12 bg-neutral-50 dark:bg-[#121212] px-3 py-1.5 font-mono text-xs text-neutral-800 dark:text-neutral-200 transition-colors duration-150 hover:border-black/30 dark:hover:border-white/25 hover:bg-neutral-100 dark:hover:bg-[#171717]"
-                  >
-                    <TechBadgeIcon brandKey={tech.brandKey} />
-                    <span className="whitespace-nowrap">{tech.name}</span>
-                  </div>
-                ))}
+                {filteredTech.map((tech) => {
+                  const isSelected = selectedTech === tech.name;
+                  const matchCount = getMatchCountForTech(tech.name);
+                  return (
+                    <button
+                      key={tech.name}
+                      type="button"
+                      aria-pressed={isSelected}
+                      onClick={() => handleTechBadgeClick(tech.name)}
+                      title={
+                        matchCount > 0
+                          ? `Highlight ${matchCount} ${matchCount === 1 ? 'project' : 'projects'} using ${tech.name}`
+                          : `No published projects tagged with ${tech.name} yet`
+                      }
+                      className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 font-mono text-xs transition-all duration-150 cursor-pointer ${
+                        isSelected
+                          ? 'border-red-500 bg-red-500/12 text-red-700 dark:border-red-400 dark:bg-red-500/16 dark:text-red-200 ring-1 ring-red-500/35 shadow-[0_0_16px_rgba(239,68,68,0.16)]'
+                          : matchCount > 0
+                            ? 'border-black/15 dark:border-white/18 bg-neutral-50 dark:bg-[#121212] text-neutral-900 dark:text-neutral-100 hover:border-red-500/50 dark:hover:border-red-400/50 hover:bg-neutral-100 dark:hover:bg-[#171717]'
+                            : 'border-black/10 dark:border-white/10 bg-neutral-50/70 dark:bg-[#111111] text-neutral-600 dark:text-neutral-400 hover:border-black/25 dark:hover:border-white/25 hover:text-neutral-900 dark:hover:text-neutral-200'
+                      }`}
+                    >
+                      <TechBadgeIcon brandKey={tech.brandKey} />
+                      <span className="whitespace-nowrap">{tech.name}</span>
+                      {matchCount > 0 && (
+                        <span
+                          className={`font-mono text-[10px] tabular-nums leading-none ${
+                            isSelected
+                              ? 'font-semibold text-red-600 dark:text-red-300'
+                              : 'text-neutral-400 dark:text-neutral-500'
+                          }`}
+                        >
+                          {matchCount}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
               </div>
+
+              {selectedTech && (
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-red-500/30 bg-red-500/[0.06] px-3.5 py-2 text-xs text-neutral-800 dark:text-neutral-200">
+                  <span className="font-mono text-[11px]">
+                    {selectedMatchCount > 0 ? (
+                      <>
+                        Highlighting{' '}
+                        <strong className="font-semibold text-red-600 dark:text-red-400">
+                          {selectedMatchCount}{' '}
+                          {selectedMatchCount === 1 ? 'project' : 'projects'}
+                        </strong>{' '}
+                        built with <strong>{selectedTech}</strong>
+                      </>
+                    ) : (
+                      <>
+                        No published projects tagged with{' '}
+                        <strong>{selectedTech}</strong> yet — more builds shipping soon.
+                      </>
+                    )}
+                  </span>
+                  <div className="flex items-center gap-3">
+                    {selectedMatchCount > 0 && (
+                      <button
+                        type="button"
+                        onClick={scrollToProjects}
+                        className="inline-flex items-center gap-1 font-mono text-[11px] font-medium text-red-600 dark:text-red-400 hover:underline cursor-pointer"
+                      >
+                        View projects
+                        <ArrowDown className="h-3 w-3" />
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setSelectedTech(null)}
+                      className="inline-flex items-center gap-1 font-mono text-[11px] text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white cursor-pointer"
+                    >
+                      <X className="h-3 w-3" />
+                      Clear
+                    </button>
+                  </div>
+                </div>
+              )}
             </Reveal>
           </section>
         </ColumnBand>
@@ -318,11 +440,54 @@ export default function App() {
                 </div>
               </div>
 
+              {selectedTech && (
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-black/10 dark:border-white/10 bg-neutral-50 dark:bg-[#141414] px-3.5 py-2 font-mono text-[11px] text-neutral-600 dark:text-neutral-300">
+                  <span>
+                    {selectedMatchCount > 0 ? (
+                      <>
+                        Filtered highlight:{' '}
+                        <strong className="text-red-600 dark:text-red-400">
+                          {selectedTech}
+                        </strong>{' '}
+                        ({selectedMatchCount} matching{' '}
+                        {selectedMatchCount === 1 ? 'project' : 'projects'})
+                      </>
+                    ) : (
+                      <>
+                        No published projects use{' '}
+                        <strong className="text-neutral-900 dark:text-white">
+                          {selectedTech}
+                        </strong>{' '}
+                        yet
+                      </>
+                    )}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedTech(null)}
+                    className="inline-flex items-center gap-1 text-neutral-500 hover:text-neutral-950 dark:hover:text-white cursor-pointer"
+                  >
+                    <X className="h-3 w-3" />
+                    Reset
+                  </button>
+                </div>
+              )}
+
               <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {filteredProjects.map((project) => (
+                {filteredProjects.map((project) => {
+                  const isHighlighted =
+                    selectedTech !== null && project.techUsed.includes(selectedTech);
+                  const isDimmed = selectedTech !== null && !isHighlighted;
+                  return (
                   <article
                     key={project.id}
-                    className="group flex flex-col overflow-hidden rounded-xl border border-black/12 dark:border-white/12 bg-white dark:bg-[#111111] transition-all duration-200 hover:border-black/30 dark:hover:border-white/25 dark:hover:shadow-[0_0_28px_rgba(255,255,255,0.04)]"
+                    className={`group flex flex-col overflow-hidden rounded-xl border bg-white dark:bg-[#111111] transition-all duration-200 ${
+                      isHighlighted
+                        ? 'border-red-500/80 ring-1 ring-red-500/40 shadow-[0_0_28px_rgba(239,68,68,0.18)]'
+                        : isDimmed
+                          ? 'border-black/10 dark:border-white/10 opacity-40 hover:opacity-85'
+                          : 'border-black/12 dark:border-white/12 hover:border-black/30 dark:hover:border-white/25 dark:hover:shadow-[0_0_28px_rgba(255,255,255,0.04)]'
+                    }`}
                   >
                     {/* Preview Image */}
                     <div className="relative aspect-[2/1] w-full overflow-hidden border-b border-black/10 dark:border-white/10">
@@ -333,6 +498,11 @@ export default function App() {
                     <div className="flex flex-1 flex-col p-4">
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-1.5">
+                          {isHighlighted && (
+                            <span className="inline-flex items-center rounded-full border border-red-500/45 bg-red-500/12 px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wide text-red-600 dark:text-red-300">
+                              MATCH
+                            </span>
+                          )}
                           {project.isLive && (
                             <span className="inline-flex items-center rounded-full border border-emerald-600/35 dark:border-emerald-500/35 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-medium tracking-wide text-emerald-700 dark:text-emerald-400">
                               LIVE
@@ -362,14 +532,23 @@ export default function App() {
 
                       {/* Tech Tags */}
                       <div className="mt-3.5 flex flex-wrap gap-1.5">
-                        {project.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="rounded border border-black/10 dark:border-white/10 bg-neutral-100 dark:bg-[#161616] px-2 py-0.5 font-mono text-[10px] text-neutral-700 dark:text-neutral-300"
-                          >
-                            {tag}
-                          </span>
-                        ))}
+                        {project.tags.map((tag) => {
+                          const tagMatch =
+                            selectedTech !== null &&
+                            doesTagMatchSelected(tag, selectedTech);
+                          return (
+                            <span
+                              key={tag}
+                              className={`rounded border px-2 py-0.5 font-mono text-[10px] transition-colors ${
+                                tagMatch
+                                  ? 'border-red-500/60 bg-red-500/14 font-semibold text-red-700 dark:text-red-300'
+                                  : 'border-black/10 dark:border-white/10 bg-neutral-100 dark:bg-[#161616] text-neutral-700 dark:text-neutral-300'
+                              }`}
+                            >
+                              {tag}
+                            </span>
+                          );
+                        })}
                       </div>
 
                       {/* Website & GitHub Icons */}
@@ -412,7 +591,8 @@ export default function App() {
                       </div>
                     </div>
                   </article>
-                ))}
+                  );
+                })}
               </div>
 
               <div className="mt-8">
